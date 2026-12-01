@@ -90,7 +90,7 @@ jobs:
         # On the weekly run, the PDF published from main is the baseline; pages that differ are
         # rendered side by side in the artifact "pdf-diff". A difference is a warning, not a failure.
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        # ponytail: v1.6.3 until v2 runs a restored preinst with dpkg context (fonts-urw-base35, pulled in by imagemagick: "dpkg-maintscript-helper: error: couldn't identify the package")
+        # ponytail: v1.6.3 until v2 restores the preinst of fonts-urw-base35 (pulled in by imagemagick) - https://github.com/awalsh128/cache-apt-pkgs-action/issues/323
         uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
         with:
           packages: poppler-utils imagemagick
