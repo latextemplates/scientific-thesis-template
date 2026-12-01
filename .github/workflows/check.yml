@@ -90,10 +90,11 @@ jobs:
         # On the weekly run, the PDF published from main is the baseline; pages that differ are
         # rendered side by side in the artifact "pdf-diff". A difference is a warning, not a failure.
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
+        # ponytail: v1.6.3 until v2 runs a restored preinst with dpkg context (fonts-urw-base35, pulled in by imagemagick: "dpkg-maintscript-helper: error: couldn't identify the package")
+        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
         with:
           packages: poppler-utils imagemagick
-          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
+          version: 1.2  # not 2.0: those caches were saved by v2
           execute_install_scripts: true # creates the "compare" alternative
       - name: Compare with the published PDF
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
