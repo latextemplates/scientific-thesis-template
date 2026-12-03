@@ -10,22 +10,33 @@ modifyLineBreaks:
     sentencesFollow:
       par: 1
       blankLine: 1
-      fullStop: 1
-      exclamationMark: 1
-      questionMark: 1
-      rightBrace: 1
+      # The four predefined rules are off, because they do not require a space before the next sentence:
+      # "{\color{red}\textbf{...}}" got a line break (and thus a space) after "\color{red}".
+      fullStop: 0
+      exclamationMark: 0
+      questionMark: 0
+      rightBrace: 0
       commentOnPreviousLine: 1
-      other: 0
+      # full stop, question mark, exclamation mark, or closing brace, if a space or the end of the line follows
+      other: '[.?!\}](?=\s)'
     sentencesBeginWith:
       A-Z: 1
       a-z: 0
-      other: 0
+      # A sentence may also begin with one of these commands or with inline math.
+      other: '\\emph\{|\\textbf\{|\\textit\{|\\texttt\{|\\textsf\{|\\textsc\{|\\enquote\{|\\cref\{|\\Cref\{|\\zcref\{|\\autoref\{|\$'
     sentencesEndWith:
       basicFullStop: 0
-      betterFullStop: 1
-      exclamationMark: 1
-      questionMark: 1
-      other: '(?:\.\)(?!\h*[a-z]))|(?:(?<!(?:(?:e\.g)|(?:i\.e)|(?:etc))))\.(?!(?:[a-z]|[A-Z]|\-|\,|\.|[0-9]))'
+      # The three predefined rules are off, because they end a sentence before a closing brace:
+      # "\emph{A sentence.}" became "\emph{A sentence." and "}" on the next line.
+      betterFullStop: 0
+      exclamationMark: 0
+      questionMark: 0
+      # First alternative: ".)", "?)", or "!)", if no lowercase letter follows.
+      # Second alternative: full stop, question mark, or exclamation mark, optionally followed by one closing brace;
+      # not after "e.g", "i.e", "etc", "al" ("et al."), and a backslash ("\.", "\!").
+      # Both alternatives: only if a space or the end of the line follows, and no comment.
+      # Thus, a line break never is inserted where there was no space: "1.5", "}.};", ".\footnote{", "et~al.\ ", "Dr.~Kraft".
+      other: '(?:[.?!]\)(?!\h*[a-z])|(?<!e\.g)(?<!i\.e)(?<!etc)(?<!\bal)(?<!\\)[.?!]\}?)(?=\s|\z)(?!\h*%)'
 
 noAdditionalIndent:
   abstract: 1
