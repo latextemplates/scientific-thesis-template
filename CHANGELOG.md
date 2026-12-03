@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 From 2025-01-26 onwards, versioning is done using [Calendar Versioning](https://calver.org/).
 
-## [Unreleased]
+## [2026-12-03]
 
 ### Fixed
 
@@ -637,7 +637,8 @@ From 2025-01-26 onwards, versioning is done using [Calendar Versioning](https://
 - Add initial [CONTRIBUTING.md](CONTRIBUTING.md).
 - `number` for a thesis is now completely optional.
 
-[Unreleased]: https://github.com/latextemplates/scientific-thesis-template/compare/2026-11-20...HEAD
+[Unreleased]: https://github.com/latextemplates/scientific-thesis-template/compare/2026-12-03...HEAD
+[2026-12-03]: https://github.com/latextemplates/scientific-thesis-template/compare/2026-11-20...2026-12-03
 [2026-11-20]: https://github.com/latextemplates/scientific-thesis-template/compare/2026-11-04...2026-11-20
 [2026-11-04]: https://github.com/latextemplates/scientific-thesis-template/compare/2026-11-03...2026-11-04
 [2026-11-03]: https://github.com/latextemplates/scientific-thesis-template/compare/2026-11-01...2026-11-03
