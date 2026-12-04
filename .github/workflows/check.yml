@@ -18,7 +18,7 @@ jobs:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install TeX Live
-        uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
         with:
           package_file: '${{ github.workspace }}/Texlivefile'
           texlive_version: 2026
@@ -30,7 +30,7 @@ jobs:
       - run: latexmk main-english
 
       # Highlight misspelled words in the PDF
-      - uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
+      - uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           packages: aspell aspell-en aspell-de
           version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
@@ -73,7 +73,7 @@ jobs:
           texlogsieve main-english.log | tee -a "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> $GITHUB_STEP_SUMMARY
       - name: Install pdftotext
-        uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
+        uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           packages: poppler-utils
           version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
@@ -90,11 +90,10 @@ jobs:
         # On the weekly run, the PDF published from main is the baseline; pages that differ are
         # rendered side by side in the artifact "pdf-diff". A difference is a warning, not a failure.
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        # ponytail: v1.6.3 until v2 restores the preinst of fonts-urw-base35 (pulled in by imagemagick) - https://github.com/awalsh128/cache-apt-pkgs-action/issues/323
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           packages: poppler-utils imagemagick
-          version: 1.2  # not 2.0: those caches were saved by v2
+          version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
           execute_install_scripts: true # creates the "compare" alternative
       - name: Compare with the published PDF
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -149,7 +148,7 @@ jobs:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install TeX Live
-        uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
         with:
           package_file: '${{ github.workspace }}/Texlivefile'
           texlive_version: 2026
@@ -172,7 +171,7 @@ jobs:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install TeX Live
-        uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
         with:
           package_file: '${{ github.workspace }}/Texlivefile'
           texlive_version: 2026
@@ -189,7 +188,7 @@ jobs:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install TeX Live
-        uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
         with:
           package_file: '${{ github.workspace }}/Texlivefile'
           texlive_version: 2026
@@ -345,13 +344,13 @@ jobs:
     steps:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
+      - uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           packages: libyaml-tiny-perl libfile-homedir-perl
           version: 2.0  # 1.x were caches of cache-apt-pkgs-action v1
           execute_install_scripts: true
       - name: Install latexindent
-        uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
         with:
           packages: latexindent
           texlive_version: 2026
