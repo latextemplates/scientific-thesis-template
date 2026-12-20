@@ -27,7 +27,7 @@ From 2025-01-26 onwards, versioning is done using [Calendar Versioning](https://
 - The table written in Markdown has its caption above the table, as all other tables.
 - TODOs (`\todo{...}`) are shown as a titled box in the text (package `todonotes`) instead of a PDF comment that only shows "TODO!".
 - The page numbers of sections and subsections in the table of contents are in sans-serif, like the entries themselves.
-- The variant for the University of Stuttgart is two-sided again (chapters start on a right-hand page), as the university requires double-sided PDFs.
+- The variant for the University of Stuttgart is two-sided again (chapters start on a right-hand page), as the university requires double-sided PDFs. [#207](https://github.com/latextemplates/scientific-thesis-template/issues/207)
 - The variant for the University of Stuttgart sets the cover page in its previous layout and with its previous labels again ("Course of Study", "Supervisor", "Commenced", "Completed").
 - The variant for the University of Stuttgart keeps the text block in the middle of the page again (same left and right margins), while the page numbers alternate.
 - Several supervisors on the cover page are labeled in the plural ("Supervisors", German: "Betreuer/innen"); the other variants say "Advisors".
