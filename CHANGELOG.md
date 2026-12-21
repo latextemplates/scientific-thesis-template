@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 From 2025-01-26 onwards, versioning is done using [Calendar Versioning](https://calver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- `scientific-thesis-cover.sty` 5.4.0: the cover page works with tagged PDF (`\DocumentMetadata{tagging=on}`); its text is tagged and the logo has an alternative text.
+
 ## [2026-12-03]
 
 ### Fixed
